@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary-100: #FF6600;
+    --primary-200: #ff983f;
+    --primary-300: #ffffa1;
+    --accent-100: #F5F5F5;
+    --accent-200: #929292;
+    --text-100: #FFFFFF;
+    --text-200: #e0e0e0;
+    --bg-100: #1D1F21;
+    --bg-200: #2c2e30;
+    --bg-300: #444648;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background-color: var(--bg-100);
+    color: var(--text-100);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 网格底纹 */
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 毛玻璃卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+}
+
+/* 光晕背景 */
+.glow-bg {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.glow-primary {
+    background: var(--primary-100);
+}
+
+.glow-accent {
+    background: var(--accent-200);
+}
+
+/* 结论横幅 */
+.conclusion-banner {
+    background: linear-gradient(135deg, var(--primary-200), var(--primary-100));
+    color: var(--bg-100);
+    padding: 14px 26px;
+    border-radius: 14px;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.45;
+    max-width: min(88vw, 980px);
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(255, 102, 0, 0.3);
+}
+
+/* 进度条 */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-200), var(--primary-100));
+    transition: width 0.3s ease;
+    z-index: 100;
+}
+
+/* 页码显示 */
+.page-number {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    font-size: 1rem;
+    color: var(--text-200);
+    font-weight: 500;
+    z-index: 100;
+}
+
+/* 底部控制栏 */
+.control-bar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+}
+
+.control-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover:not(:disabled) {
+    background: var(--primary-100);
+    transform: scale(1.1);
+}
+
+.control-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* 圆点指示器 */
+.dots-container {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    width: 36px;
+    background: var(--primary-100);
+}
+
+.dot:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 标题区域 */
+.title-area {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.title-area h1 {
+    font-size: clamp(2rem, 3.7vw, 2.7rem);
+    font-weight: 700;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, var(--text-100), var(--primary-200));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-area h2 {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: var(--text-200);
+    font-weight: 400;
+}
+
+/* 特性卡片 */
+.feature-card {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.feature-card .icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary-200), var(--primary-100));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-100);
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.feature-card p {
+    font-size: 1rem;
+    color: var(--text-200);
+    line-height: 1.6;
+}
+
+/* 步骤卡片 */
+.step-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-200), var(--primary-100));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bg-100);
+}
+
+/* 问题列表 */
+.problem-item {
+    padding: 20px;
+    border-left: 4px solid #ef4444;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.problem-item .icon {
+    color: #ef4444;
+    flex-shrink: 0;
+}
+
+/* 流程图箭头 */
+.arrow-right {
+    color: var(--primary-200);
+    font-size: 2rem;
+}
+
+/* 列表项 */
+.list-item {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+}
+
+.list-item .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-200), var(--primary-100));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-100);
+    flex-shrink: 0;
+}
+
+/* 表格样式 */
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-table th {
+    background: rgba(255, 255, 255, 0.05);
+    font-weight: 600;
+}
+
+.comparison-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+}
